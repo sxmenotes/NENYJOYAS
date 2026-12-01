@@ -551,6 +551,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // ==========================================
+    // POP-UP DE CAMPAÑA AL ABRIR EL CATÁLOGO
+    // ==========================================
+    const catalogPopup = document.getElementById('catalogCampaignPopup');
+    const closeCatalogPopupBtn = document.getElementById('closeCatalogPopupBtn');
+
+    if (catalogPopup) {
+        const closeCatalogPopup = () => {
+            if (!catalogPopup.classList.contains('is-open')) return;
+            catalogPopup.classList.remove('is-open');
+            catalogPopup.setAttribute('aria-hidden', 'true');
+            if (!modal || modal.classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        };
+
+        setTimeout(() => {
+            catalogPopup.setAttribute('aria-hidden', 'false');
+            catalogPopup.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }, 180);
+
+        if (closeCatalogPopupBtn) {
+            closeCatalogPopupBtn.addEventListener('click', closeCatalogPopup);
+        }
+
+        catalogPopup.addEventListener('click', (e) => {
+            if (e.target === catalogPopup) {
+                closeCatalogPopup();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && catalogPopup.classList.contains('is-open')) {
+                closeCatalogPopup();
+            }
+        });
+    }
+
 
 
     // ==========================================

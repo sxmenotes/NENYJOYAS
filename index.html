@@ -116,7 +116,7 @@
     <link rel="apple-touch-icon" href="img/joyas-neny-favicon.png?v=3.1.0">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=5.0.0">
+    <link rel="stylesheet" href="css/style.css?v=5.5.0">
 </head>
 <body class="bg-gray-50 text-charcoal font-sans antialiased selection:bg-royal-blue selection:text-white relative">
     <h1 class="sr-only">Joyas Neny - Relojería y Joyería Oficial en Talca</h1>
@@ -478,35 +478,116 @@
         </div>
     </section>
 
-    <!-- COLECCIÓN FESTINA (Diseño Ambassador Minimalista - LandingFolio) -->
-    <section id="relojeria" class="py-20 sm:py-32 bg-royal-dark relative overflow-hidden flex flex-col items-center">
-        <!-- Huge Watermark Text behind watches -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-            <span class="text-[12rem] md:text-[22rem] font-serif font-bold text-white/[0.03] select-none tracking-tighter" style="font-family: 'Cormorant Garamond', serif;">
+    <!-- COLECCIÓN FESTINA (Portada Editorial Asimétrica 2 Niveles: Narrativa + Cinema + Vitrina) -->
+    <section id="relojeria" class="festina-portada py-20 sm:py-28 relative overflow-hidden">
+        <!-- Marca de agua 1902 desplazada sutilmente hacia el ángulo superior izquierdo -->
+        <div class="absolute -top-8 left-4 md:left-10 pointer-events-none z-0 overflow-hidden select-none">
+            <span class="text-[9rem] sm:text-[13rem] md:text-[18rem] font-serif font-bold text-white/[0.03] tracking-tighter leading-none" style="font-family: 'Cormorant Garamond', serif;">
                 1902
             </span>
         </div>
 
-        <!-- Title -->
-        <div class="relative z-10 text-center mb-16 md:mb-24 px-6 max-w-4xl mx-auto">
-            <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1]">
-                La más completa colección de <br>
-                <span class="italic font-normal text-blue-200/90 block mt-2 sm:mt-3">relojes Festina del Maule</span>
-            </h2>
-        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
 
-        <!-- 3 Watches Grid (Carga 3 modelos aleatorios en cada visita) -->
-        <div class="relative z-10 max-w-6xl mx-auto px-6 w-full">
-            <div id="featuredWatchesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-                <!-- Se cargan dinámicamente 3 modelos aleatorios con js/main.js -->
+            <!-- NIVEL 1: Split Editorial Asimétrico (5 cols Narrativa / 7 cols Cinema + Barra En Pantalla) -->
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Columna Izquierda (5 cols): Narrativa Relojera y Acceso al Catálogo -->
+                <div class="lg:col-span-5 text-center lg:text-left anime-reveal">
+                    <span class="inline-block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-blue-200 border border-blue-200/25 bg-white/5 px-3.5 sm:px-4 py-1.5 rounded-full mb-5">
+                        Concesionario Oficial &bull; Talca &amp; Región del Maule
+                    </span>
+
+                    <h2 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-serif text-white leading-[1.08] mb-6">
+                        La más completa colección de
+                        <span class="italic font-normal text-blue-200/90 block mt-1.5">relojes Festina del Maule</span>
+                    </h2>
+
+                    <div class="space-y-4 text-blue-100/80 font-sans text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                        <p>
+                            Tradición relojera europea desde 1902 con cronógrafos deportivos, diseños de vestir y las líneas <strong class="text-white font-semibold">Swiss Made</strong> y <strong class="text-white font-semibold">Connected</strong>. En pantalla te mostramos la campaña internacional <strong class="text-white font-semibold">“My Time”</strong> protagonizada por <strong class="text-white font-semibold">Gerard Butler</strong> y <strong class="text-white font-semibold">Martina Klein</strong>, junto a escenas en set y detrás de cámaras.
+                        </p>
+                        <p>
+                            Recorre nuestro catálogo digital oficial en Talca con modelos para hombre y mujer, revisa sus especificaciones y consulta disponibilidad directa para retiro o asesoría personalizada.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="catalogo.html" class="btn-pill-primary w-full sm:w-auto">
+                            Explorar Catálogo Oficial
+                        </a>
+                        <a href="https://wa.me/56996234090?text=Hola,%20quisiera%20consultar%20por%20relojes%20Festina." target="_blank" class="btn-pill-secondary w-full sm:w-auto">
+                            Consultar disponibilidad
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha (7 cols): Escenario Cinema 16:9 -->
+                <div class="lg:col-span-7 relative">
+                    <!-- Halo decorativo azul real difuminado detrás del reproductor -->
+                    <div class="absolute -inset-6 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+                    <!-- Reproductor Secuencial de Campaña Festina -->
+                    <div id="festinaCinemaStage" class="festina-cinema group relative" aria-label="Reproductor de campaña Festina">
+                        <video id="festinaVideoA"
+                               class="festina-cinema__video is-active"
+                               src="assets/videos/festina/festina-01.mp4"
+                               poster="assets/videos/festina/festina-poster.webp"
+                               muted
+                               playsinline
+                               webkit-playsinline
+                               preload="metadata">
+                        </video>
+                        <video id="festinaVideoB"
+                               class="festina-cinema__video"
+                               muted
+                               playsinline
+                               webkit-playsinline
+                               preload="none">
+                        </video>
+
+                        <div class="festina-cinema__vignette" aria-hidden="true"></div>
+                        <div id="festinaVideoClickLayer" class="festina-cinema__click-layer" aria-hidden="true"></div>
+
+                        <button type="button" id="festinaPrevVideoBtn" class="festina-cinema__nav festina-cinema__nav--prev" aria-label="Video anterior">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button type="button" id="festinaNextVideoBtn" class="festina-cinema__nav festina-cinema__nav--next" aria-label="Video siguiente">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <div class="festina-cinema__controls">
+                            <button type="button" id="festinaPlayPauseBtn" class="festina-cinema__btn" aria-label="Pausar video">
+                                <svg id="festinaIconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+                                <svg id="festinaIconPlay" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+
+                            <div id="festinaProgressSegments" class="festina-cinema__segments" role="group" aria-label="Progreso de videos">
+                                <button type="button" class="festina-cinema__seg" data-video-index="0" aria-label="Ver video 1"><span class="festina-cinema__seg-track"><span class="festina-cinema__seg-fill"></span></span></button>
+                                <button type="button" class="festina-cinema__seg" data-video-index="1" aria-label="Ver video 2"><span class="festina-cinema__seg-track"><span class="festina-cinema__seg-fill"></span></span></button>
+                                <button type="button" class="festina-cinema__seg" data-video-index="2" aria-label="Ver video 3"><span class="festina-cinema__seg-track"><span class="festina-cinema__seg-fill"></span></span></button>
+                                <button type="button" class="festina-cinema__seg" data-video-index="3" aria-label="Ver video 4"><span class="festina-cinema__seg-track"><span class="festina-cinema__seg-fill"></span></span></button>
+                                <button type="button" class="festina-cinema__seg" data-video-index="4" aria-label="Ver video 5"><span class="festina-cinema__seg-track"><span class="festina-cinema__seg-fill"></span></span></button>
+                            </div>
+
+                            <button type="button" id="festinaMuteBtn" class="festina-cinema__btn festina-cinema__btn--volume" aria-label="Activar sonido">
+                                <svg id="festinaIconMuted" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M23 9l-6 6M17 9l6 6"/></svg>
+                                <svg id="festinaIconUnmuted" class="w-4 h-4 flex-shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+                                <span id="festinaMuteText" class="festina-cinema__mute-label">Activar sonido</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-        </div>
-        
-        <!-- View All Link -->
-        <div class="relative z-10 mt-24">
-            <a href="catalogo.html" class="btn-pill-primary">
-                Ver Catálogo Completo
-            </a>
+
+            <!-- NIVEL 2: Únicamente los 3 Relojes Aleatorios -->
+            <div class="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-white/10">
+                <div id="featuredWatchesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
+                    <!-- Se cargan dinámicamente 3 modelos aleatorios con js/main.js -->
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -861,6 +942,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="js/joyas-data.js?v=5.0.0"></script>
     <script src="js/relojes-data.js?v=5.0.0"></script>
-    <script src="js/main.js?v=5.0.0"></script>
+    <script src="js/main.js?v=5.5.0"></script>
 </body>
 </html>

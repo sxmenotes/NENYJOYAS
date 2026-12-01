@@ -1,12 +1,18 @@
-# Node dependencies
+# Node & Deployment
 node_modules/
 package-lock.json
+.vercel/
+.env
+.env.*
+npm-debug.log*
 
 # OS & Editor files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.swp
+*~
 
 # Agents & internal configs
 .agents/
@@ -20,12 +26,20 @@ Thumbs.db
 /playwright/.cache/
 /playwright/.auth/
 
-# Raw camera photo folders (optimized WebP versions live in img/joyas/)
+# Raw camera photo folders, WeTransfer drops & raw video sources
+# (optimized WebP & MP4 assets live in img/ and assets/videos/festina/)
 /transfer-01a0bb48/
+/transfer-*/
+/wetransfer_*/
 /Anillos varios/
 /Argollas /
+/Argollas/
 /Cadenas/
 /Modelo/
 /Oro blanco /
+/Oro blanco/
 /Oro Italiano /
+/Oro Italiano/
 /Pulsera dama/
+/videos nuevos/
+*.mov

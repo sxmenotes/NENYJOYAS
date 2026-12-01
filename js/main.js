@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 6. MODELOS DESTACADOS FESTINA ALEATORIOS (LANDING)
+    // 6. MODELOS DESTACADOS FESTINA ALEATORIOS & PORTADA CINEMA
     // ==========================================
     function renderFeaturedWatches() {
         const container = document.getElementById('featuredWatchesGrid');
@@ -266,29 +266,34 @@ document.addEventListener('DOMContentLoaded', () => {
         container.innerHTML = '';
         selected.forEach((watch) => {
             const item = document.createElement('div');
-            item.className = 'flex flex-col items-center text-center group';
+            item.className = 'flex flex-col h-full';
             item.innerHTML = `
-                <a href="catalogo.html" class="w-full flex flex-col items-center group cursor-pointer" title="Ver ${watch.name} en el catálogo">
-                    <!-- Marco de Cristal con Fondo Blanco para el Reloj -->
-                    <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl bg-[#FDFBF7] border border-white/15 p-6 mb-6 shadow-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)] group-hover:border-blue-300/50 relative flex items-center justify-center overflow-hidden">
-                        <img src="${watch.imagePath}" alt="${watch.name}" class="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-500 group-hover:scale-110" />
+                <a href="catalogo.html" class="festina-watch-card p-3 sm:p-4 lg:p-5 h-full flex flex-row sm:flex-col items-center sm:items-stretch sm:justify-between gap-3.5 sm:gap-0 text-left sm:text-center group cursor-pointer" title="${watch.name}">
+                    <!-- Marco Marfil para el Reloj -->
+                    <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square flex-shrink-0 rounded-xl sm:rounded-2xl bg-[#FDFBF7] border border-white/20 p-2 sm:p-4 lg:p-5 sm:mb-3.5 shadow-md relative flex items-center justify-center overflow-hidden">
+                        <img src="${watch.imagePath}" alt="${watch.name}" class="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-500 group-hover:scale-105" />
                     </div>
 
-                    <!-- Código o Referencia -->
-                    <span class="text-[11px] font-sans font-bold tracking-[0.2em] text-blue-300 uppercase mb-1.5">
-                        ${watch.photoNum || 'Festina'}
-                    </span>
+                    <!-- Información del Modelo -->
+                    <div class="flex-1 min-w-0 sm:w-full flex flex-col justify-center sm:justify-between">
+                        <div>
+                            <!-- Cabecera sutil: Línea y Código -->
+                            <div class="flex items-center justify-start sm:justify-between gap-2 mb-1 sm:mb-2 text-[10px] font-sans font-bold uppercase tracking-[0.15em]">
+                                <span class="text-blue-200/70">${watch.gender || 'Festina'}</span>
+                                <span class="text-blue-300">${watch.photoNum || 'Festina'}</span>
+                            </div>
 
-                    <!-- Únicamente Nombre de Modelo (Sin Precio) -->
-                    <h3 class="text-xs sm:text-sm font-sans font-bold tracking-[0.15em] text-white uppercase line-clamp-2 max-w-[280px] group-hover:text-blue-200 transition-colors leading-snug">
-                        ${watch.name}
-                    </h3>
+                            <!-- Nombre del Modelo -->
+                            <h3 class="text-xs font-sans font-bold tracking-[0.06em] sm:tracking-[0.08em] text-white uppercase line-clamp-2 group-hover:text-blue-200 transition-colors leading-snug">
+                                ${watch.name}
+                            </h3>
+                        </div>
 
-                    <!-- Enlace elegante a catálogo -->
-                    <span class="mt-4 text-[11px] font-sans font-bold uppercase tracking-widest text-blue-300/75 group-hover:text-blue-200 transition-colors border-b border-blue-300/30 group-hover:border-blue-200 pb-0.5 flex items-center gap-1.5">
-                        <span>Ver en catálogo</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
+                        <span class="inline-flex items-center justify-start sm:justify-center gap-1 mt-1.5 sm:mt-3 text-[10px] font-sans font-bold uppercase tracking-widest text-blue-300/80 group-hover:text-white transition-colors">
+                            <span>Ver ficha</span>
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
                 </a>
             `;
             container.appendChild(item);
@@ -298,18 +303,349 @@ document.addEventListener('DOMContentLoaded', () => {
             anime({
                 targets: '#featuredWatchesGrid > div',
                 opacity: [0, 1],
-                translateY: [20, 0],
-                delay: anime.stagger(100),
-                duration: 600,
+                translateY: [16, 0],
+                delay: anime.stagger(80),
+                duration: 500,
                 easing: 'easeOutQuad'
             });
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderFeaturedWatches);
-    } else {
+    function initFestinaCampaignCinema() {
+        const stage = document.getElementById('festinaCinemaStage');
+        const videoA = document.getElementById('festinaVideoA');
+        const videoB = document.getElementById('festinaVideoB');
+        const clickLayer = document.getElementById('festinaVideoClickLayer');
+        const prevBtn = document.getElementById('festinaPrevVideoBtn');
+        const nextBtn = document.getElementById('festinaNextVideoBtn');
+        const playPauseBtn = document.getElementById('festinaPlayPauseBtn');
+        const iconPause = document.getElementById('festinaIconPause');
+        const iconPlay = document.getElementById('festinaIconPlay');
+        const muteBtn = document.getElementById('festinaMuteBtn');
+        const muteText = document.getElementById('festinaMuteText');
+        const iconMuted = document.getElementById('festinaIconMuted');
+        const iconUnmuted = document.getElementById('festinaIconUnmuted');
+        const segmentBtns = Array.from(document.querySelectorAll('#festinaProgressSegments .festina-cinema__seg'));
+
+        if (!stage || !videoA || !videoB) return;
+
+        const playlist = [
+            'assets/videos/festina/festina-01.mp4',
+            'assets/videos/festina/festina-02.mp4',
+            'assets/videos/festina/festina-03.mp4',
+            'assets/videos/festina/festina-04.mp4',
+            'assets/videos/festina/festina-05.mp4'
+        ];
+
+        let currentIdx = 0;
+        let activeVideo = videoA;
+        let standbyVideo = videoB;
+        let isMuted = true;
+        let isUserPaused = false;
+        let isInViewport = false;
+        let isSwitching = false;
+        let rafId = null;
+
+        [videoA, videoB].forEach((v) => {
+            v.defaultMuted = true;
+            v.muted = true;
+            v.volume = 1;
+        });
+
+        function preloadNextClip() {
+            const nextIdx = (currentIdx + 1) % playlist.length;
+            const targetSrc = playlist[nextIdx];
+            if (standbyVideo.getAttribute('src') !== targetSrc) {
+                standbyVideo.setAttribute('src', targetSrc);
+                standbyVideo.preload = 'auto';
+                standbyVideo.load();
+            }
+        }
+
+        function updatePlayPauseUI() {
+            const paused = activeVideo.paused || isUserPaused;
+            if (iconPause) iconPause.classList.toggle('hidden', paused);
+            if (iconPlay) iconPlay.classList.toggle('hidden', !paused);
+            if (playPauseBtn) {
+                playPauseBtn.setAttribute('aria-label', paused ? 'Reproducir video' : 'Pausar video');
+            }
+        }
+
+        function updateMuteUI() {
+            if (iconMuted) iconMuted.classList.toggle('hidden', !isMuted);
+            if (iconUnmuted) iconUnmuted.classList.toggle('hidden', isMuted);
+            if (muteText) muteText.textContent = isMuted ? 'Activar sonido' : 'Sonido activo';
+            if (muteBtn) {
+                muteBtn.classList.toggle('is-unmuted', !isMuted);
+                muteBtn.setAttribute('aria-label', isMuted ? 'Activar sonido' : 'Silenciar sonido');
+            }
+        }
+
+        function updateSegmentsUI(progressRatio = 0) {
+            segmentBtns.forEach((btn, idx) => {
+                const fill = btn.querySelector('.festina-cinema__seg-fill');
+                btn.classList.toggle('is-active', idx === currentIdx);
+                if (!fill) return;
+                if (idx < currentIdx) {
+                    fill.style.width = '100%';
+                } else if (idx > currentIdx) {
+                    fill.style.width = '0%';
+                } else {
+                    const pct = Math.max(0, Math.min(100, progressRatio * 100));
+                    fill.style.width = `${pct}%`;
+                }
+            });
+        }
+
+        function stopProgressLoop() {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }
+
+        function tickProgress() {
+            if (activeVideo.duration && Number.isFinite(activeVideo.duration) && activeVideo.duration > 0) {
+                updateSegmentsUI(activeVideo.currentTime / activeVideo.duration);
+            }
+            if (!activeVideo.paused && !activeVideo.ended) {
+                rafId = requestAnimationFrame(tickProgress);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function startProgressLoop() {
+            stopProgressLoop();
+            rafId = requestAnimationFrame(tickProgress);
+        }
+
+        function playActiveVideo() {
+            if (!isInViewport || isUserPaused || document.hidden) return;
+            activeVideo.muted = isMuted;
+            activeVideo.volume = 1;
+            const playPromise = activeVideo.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    updatePlayPauseUI();
+                    startProgressLoop();
+                }).catch(() => {
+                    updatePlayPauseUI();
+                });
+            } else {
+                updatePlayPauseUI();
+                startProgressLoop();
+            }
+        }
+
+        function switchToIndex(nextIdx) {
+            if (isSwitching) return;
+            const normalizedIdx = ((nextIdx % playlist.length) + playlist.length) % playlist.length;
+            if (normalizedIdx === currentIdx && activeVideo.currentTime > 0 && !activeVideo.ended) {
+                activeVideo.currentTime = 0;
+                playActiveVideo();
+                return;
+            }
+
+            isSwitching = true;
+            stopProgressLoop();
+
+            const incoming = standbyVideo;
+            const outgoing = activeVideo;
+            const nextSrc = playlist[normalizedIdx];
+
+            if (incoming.getAttribute('src') !== nextSrc) {
+                incoming.setAttribute('src', nextSrc);
+                incoming.preload = 'auto';
+                incoming.load();
+            }
+
+            incoming.currentTime = 0;
+            incoming.muted = isMuted;
+            incoming.volume = 1;
+
+            currentIdx = normalizedIdx;
+            updateSegmentsUI(0);
+
+            const finalizeSwap = () => {
+                incoming.classList.add('is-active');
+                outgoing.classList.remove('is-active');
+
+                activeVideo = incoming;
+                standbyVideo = outgoing;
+
+                if (!isUserPaused && isInViewport && !document.hidden) {
+                    activeVideo.muted = isMuted;
+                    activeVideo.play().then(() => {
+                        updatePlayPauseUI();
+                        startProgressLoop();
+                    }).catch(() => {
+                        updatePlayPauseUI();
+                    });
+                } else {
+                    updatePlayPauseUI();
+                }
+
+                setTimeout(() => {
+                    outgoing.pause();
+                    isSwitching = false;
+                    preloadNextClip();
+                }, 560);
+            };
+
+            if (incoming.readyState >= 2) {
+                finalizeSwap();
+            } else {
+                let swapped = false;
+                const onReady = () => {
+                    if (swapped) return;
+                    swapped = true;
+                    incoming.removeEventListener('canplay', onReady);
+                    finalizeSwap();
+                };
+                incoming.addEventListener('canplay', onReady);
+                setTimeout(onReady, 900);
+            }
+        }
+
+        function toggleMute(forceUnmute = false) {
+            isMuted = forceUnmute ? false : !isMuted;
+            videoA.muted = isMuted;
+            videoB.muted = isMuted;
+            videoA.volume = 1;
+            videoB.volume = 1;
+            updateMuteUI();
+
+            if (activeVideo.paused && isInViewport && !isUserPaused) {
+                playActiveVideo();
+            }
+        }
+
+        function togglePlayPause() {
+            if (activeVideo.paused) {
+                isUserPaused = false;
+                isInViewport = true;
+                playActiveVideo();
+            } else {
+                isUserPaused = true;
+                activeVideo.pause();
+                stopProgressLoop();
+                updatePlayPauseUI();
+            }
+        }
+
+        // Eventos ended y preloading en ambos buffers
+        [videoA, videoB].forEach((videoEl) => {
+            videoEl.addEventListener('ended', () => {
+                if (videoEl !== activeVideo) return;
+                switchToIndex((currentIdx + 1) % playlist.length);
+            });
+            videoEl.addEventListener('playing', () => {
+                if (videoEl !== activeVideo) return;
+                updatePlayPauseUI();
+                startProgressLoop();
+                preloadNextClip();
+            });
+            videoEl.addEventListener('pause', () => {
+                if (videoEl !== activeVideo) return;
+                stopProgressLoop();
+                updatePlayPauseUI();
+            });
+        });
+
+        if (muteBtn) {
+            muteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMute(false);
+            });
+        }
+
+        if (playPauseBtn) {
+            playPauseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePlayPause();
+            });
+        }
+
+        if (clickLayer) {
+            clickLayer.addEventListener('click', () => {
+                if (isMuted) {
+                    toggleMute(true);
+                } else {
+                    togglePlayPause();
+                }
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                isUserPaused = false;
+                switchToIndex(currentIdx - 1);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                isUserPaused = false;
+                switchToIndex(currentIdx + 1);
+            });
+        }
+
+        segmentBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                isUserPaused = false;
+                switchToIndex(idx);
+            });
+        });
+
+        // Control por visibilidad en pantalla y cambio de pestaña
+        if ('IntersectionObserver' in window) {
+            const cinemaObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    isInViewport = entry.isIntersecting;
+                    if (entry.isIntersecting && !isUserPaused && !document.hidden) {
+                        playActiveVideo();
+                    } else if (!entry.isIntersecting) {
+                        activeVideo.pause();
+                        standbyVideo.pause();
+                        stopProgressLoop();
+                        updatePlayPauseUI();
+                    }
+                });
+            }, { threshold: 0.15 });
+            cinemaObserver.observe(stage);
+        } else {
+            isInViewport = true;
+            playActiveVideo();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                activeVideo.pause();
+                stopProgressLoop();
+                updatePlayPauseUI();
+            } else if (isInViewport && !isUserPaused) {
+                playActiveVideo();
+            }
+        });
+
+        updateMuteUI();
+        updatePlayPauseUI();
+        updateSegmentsUI(0);
+    }
+
+    function initRelojeriaPortada() {
         renderFeaturedWatches();
+        initFestinaCampaignCinema();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRelojeriaPortada);
+    } else {
+        initRelojeriaPortada();
     }
 
 // ==========================================

@@ -62,14 +62,28 @@ test.describe('Auditoría General de Joyas Neni', () => {
         await page.goto(path, { waitUntil: 'networkidle' });
         const name = path === '/' ? 'homepage' : 'catalogo';
         const mask = path === '/' 
-          ? [page.locator('#featuredWatchesGrid'), page.locator('.jewel-showcase')] 
+          ? [page.locator('#featuredWatchesGrid'), page.locator('.jewel-showcase'), page.locator('#festinaCinemaStage')] 
           : [];
+        if (path === '/catalogo.html') {
+          await expect(page.locator('#catalogCampaignPopup')).toHaveClass(/is-open/);
+          await page.waitForTimeout(450);
+        }
         await expect(page).toHaveScreenshot(`${name}-full.png`, { 
           fullPage: true, 
           animations: 'disabled',
           mask,
           maxDiffPixelRatio: 0.1
         });
+      });
+
+      test('Sin desbordamiento horizontal (Responsive/Móvil)', async ({ page }) => {
+        await page.goto(path, { waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(400);
+        const dims = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        }));
+        expect(dims.scrollWidth).toBeLessThanOrEqual(dims.innerWidth);
       });
 
       test('Accesibilidad Básica (Axe Core)', async ({ page }) => {
@@ -81,6 +95,70 @@ test.describe('Auditoría General de Joyas Neni', () => {
       });
     });
   }
+
+  test('Portada Festina (#relojeria) y Galería Orfebrería (#joyeria) operativas', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    // Portada Festina: visor, botón de sonido y 3 tarjetas dentro del viewport
+    const stage = page.locator('#festinaCinemaStage');
+    const muteBtn = page.locator('#festinaMuteBtn');
+    const videoA = page.locator('#festinaVideoA');
+    await stage.scrollIntoViewIfNeeded();
+    await expect(stage).toBeVisible();
+    await expect(muteBtn).toBeVisible();
+
+    await expect.poll(() => videoA.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+    await muteBtn.click();
+    await expect.poll(() => videoA.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+    await muteBtn.click();
+    await expect.poll(() => videoA.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+
+    const watchCards = page.locator('#featuredWatchesGrid > div');
+    await expect(watchCards).toHaveCount(3);
+    const vp = page.viewportSize()!;
+    for (let i = 0; i < 3; i++) {
+      const box = await watchCards.nth(i).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(vp.width + 1);
+    }
+
+    // Galería Orfebrería: sin "Destacados", con "Cadenas" y "Estudio Clásico" con imágenes cargadas
+    const tabs = page.locator('#joyasCategoryTabs button');
+    const tabTexts = await tabs.allTextContents();
+    expect(tabTexts).not.toContain('Destacados');
+    expect(tabTexts).toContain('Cadenas');
+    expect(tabTexts).toContain('Estudio Clásico');
+
+    await page.locator('#joyasCategoryTabs button', { hasText: 'Estudio Clásico' }).click();
+    const firstImg = page.locator('#joyasInteractiveGrid .joya-card__img').first();
+    await expect(firstImg).toBeVisible();
+    await firstImg.scrollIntoViewIfNeeded();
+    await expect.poll(() => firstImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  });
+
+  test('Pop-up de Campaña en Catálogo (#catalogCampaignPopup)', async ({ page }) => {
+    await page.goto('/catalogo.html', { waitUntil: 'domcontentloaded' });
+
+    const popup = page.locator('#catalogCampaignPopup');
+    const card = page.locator('#catalogCampaignCard');
+    const closeBtn = page.locator('#closeCatalogPopupBtn');
+
+    await expect(popup).toHaveClass(/is-open/);
+    await expect(card).toBeVisible();
+
+    const vp = page.viewportSize()!;
+    const box = await card.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(vp.width + 1);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(vp.height + 1);
+
+    await closeBtn.click();
+    await expect(popup).not.toHaveClass(/is-open/);
+    await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
+  });
 
   test('Validación Formulario de Contacto (WhatsApp URL)', async ({ page, context }) => {
     await page.goto('/');
