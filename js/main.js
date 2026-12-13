@@ -705,29 +705,89 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Actualizar imagen con crossfade suave en una vitrina de portada
-    function crossfadeSlide(containerEl, src, eager) {
-        if (!containerEl || !src) return;
-        const existingImgs = containerEl.querySelectorAll('img.gc-slide');
+    // 2. Actualizar imagen con sobre-fundido (over-fade) sin parpadeos ni huecos de carga
+    const slideGenMap = new WeakMap();
+
+    function decodeImageReady(imgEl) {
+        if (typeof imgEl.decode === 'function') {
+            return imgEl.decode().catch(() => {});
+        }
+        if (imgEl.complete) return Promise.resolve();
+        return new Promise((resolve) => {
+            imgEl.onload = () => resolve();
+            imgEl.onerror = () => resolve();
+        });
+    }
+
+    function crossfadeSlide(containerEl, src) {
+        if (!containerEl || !src) return Promise.resolve();
+
+        const activeCurrent = containerEl.querySelector('img.gc-slide.is-active');
+        if (activeCurrent && activeCurrent.getAttribute('src') === src) {
+            return Promise.resolve();
+        }
+
+        const nextGen = (slideGenMap.get(containerEl) || 0) + 1;
+        slideGenMap.set(containerEl, nextGen);
+
         const newImg = document.createElement('img');
         newImg.src = src;
         newImg.alt = 'Joyería Neny';
         newImg.className = 'gc-slide';
-        newImg.loading = eager ? 'eager' : 'lazy';
+        newImg.loading = 'eager';
         newImg.decoding = 'async';
-        newImg.style.opacity = '0';
 
-        containerEl.appendChild(newImg);
+        // Decodificar en memoria ANTES de iniciar la transición en el DOM
+        return decodeImageReady(newImg).then(() => {
+            if (slideGenMap.get(containerEl) !== nextGen) return;
 
-        requestAnimationFrame(() => {
-            newImg.style.opacity = '1';
-            existingImgs.forEach(oldImg => {
-                oldImg.style.opacity = '0';
-                setTimeout(() => {
-                    if (oldImg.parentNode === containerEl) {
-                        containerEl.removeChild(oldImg);
+            const previousImgs = Array.from(containerEl.querySelectorAll('img.gc-slide'));
+            // Conservar como fondo opaco únicamente la última capa ya visible (.is-active o .is-outgoing)
+            const visibleCandidates = previousImgs.filter(
+                (img) => img.classList.contains('is-active') || img.classList.contains('is-outgoing')
+            );
+            const baseImg = visibleCandidates.length
+                ? visibleCandidates[visibleCandidates.length - 1]
+                : (previousImgs[previousImgs.length - 1] || null);
+
+            previousImgs.forEach((staleImg) => {
+                if (staleImg !== baseImg && staleImg.parentNode === containerEl) {
+                    containerEl.removeChild(staleImg);
+                }
+            });
+
+            if (baseImg) {
+                baseImg.classList.remove('is-active');
+                baseImg.classList.add('is-outgoing');
+            }
+
+            containerEl.appendChild(newImg);
+            // Forzar cálculo de estilo inicial (opacity: 0) antes de activar la transición a opacity: 1
+            void newImg.offsetWidth;
+
+            return new Promise((resolve) => {
+                requestAnimationFrame(() => {
+                    if (slideGenMap.get(containerEl) !== nextGen) {
+                        resolve();
+                        return;
                     }
-                }, 900);
+                    newImg.classList.add('is-active');
+
+                    let cleaned = false;
+                    const cleanup = () => {
+                        if (cleaned) return;
+                        cleaned = true;
+                        Array.from(containerEl.querySelectorAll('img.gc-slide')).forEach((oldImg) => {
+                            if (oldImg !== newImg && oldImg.parentNode === containerEl) {
+                                containerEl.removeChild(oldImg);
+                            }
+                        });
+                    };
+
+                    newImg.addEventListener('transitionend', cleanup, { once: true });
+                    setTimeout(cleanup, 1100);
+                    resolve();
+                });
             });
         });
     }
@@ -740,9 +800,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!coverPool.length) return;
 
         const frames = [mainSlidesEl, sub1SlidesEl, sub2SlidesEl];
+        if (frames.some(f => !f)) return;
+
+        const showcaseRoot = document.getElementById('interactive-gallery-container') || mainSlidesEl;
         const currentVisible = [null, null, null];
         let deck = [];
         let frameTurn = 0;
+        let cycleTimer = null;
+        let isShowcaseVisible = true;
 
         function shuffleArray(arr) {
             const copy = arr.slice();
@@ -767,23 +832,79 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (chosenIdx === -1) chosenIdx = 0;
             }
             const [picked] = deck.splice(chosenIdx, 1);
+
+            // Pre-calentar en caché la siguiente foto del mazo para transición instantánea
+            if (deck.length) {
+                const preloadImg = new Image();
+                preloadImg.src = deck[0];
+            }
             return picked;
         }
 
-        // Selección aleatoria inicial para los 3 cuadros de portada
+        function stopCycle() {
+            if (cycleTimer !== null) {
+                clearTimeout(cycleTimer);
+                cycleTimer = null;
+            }
+        }
+
+        function scheduleNextCycle() {
+            stopCycle();
+            if (document.hidden || !isShowcaseVisible) return;
+
+            cycleTimer = setTimeout(() => {
+                cycleTimer = null;
+                if (document.hidden || !isShowcaseVisible) return;
+
+                const targetTurn = frameTurn;
+                frameTurn = (frameTurn + 1) % frames.length;
+                const nextSrc = drawNextModeloPhoto();
+                currentVisible[targetTurn] = nextSrc;
+
+                crossfadeSlide(frames[targetTurn], nextSrc).finally(() => {
+                    scheduleNextCycle();
+                });
+            }, 2600);
+        }
+
+        // Selección aleatoria inicial limpia sobre las imágenes base sin doble destello
         frames.forEach((frameEl, idx) => {
             const initialSrc = drawNextModeloPhoto();
             currentVisible[idx] = initialSrc;
-            crossfadeSlide(frameEl, initialSrc, idx === 0);
+            const existingImg = frameEl.querySelector('img.gc-slide');
+            if (existingImg) {
+                existingImg.loading = 'eager';
+                existingImg.src = initialSrc;
+                existingImg.classList.add('is-active');
+                existingImg.classList.remove('is-outgoing');
+            } else {
+                crossfadeSlide(frameEl, initialSrc);
+            }
         });
 
-        // Ciclo continuo que intercala aleatoriamente las fotos entre las 3 vitrinas de portada
-        setInterval(() => {
-            const nextSrc = drawNextModeloPhoto();
-            currentVisible[frameTurn] = nextSrc;
-            crossfadeSlide(frames[frameTurn], nextSrc, false);
-            frameTurn = (frameTurn + 1) % frames.length;
-        }, 2500);
+        if ('IntersectionObserver' in window && showcaseRoot) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    isShowcaseVisible = entry.isIntersecting;
+                    if (isShowcaseVisible && !document.hidden) {
+                        if (cycleTimer === null) scheduleNextCycle();
+                    } else {
+                        stopCycle();
+                    }
+                });
+            }, { rootMargin: '200px 0px', threshold: 0.01 });
+            observer.observe(showcaseRoot);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopCycle();
+            } else if (isShowcaseVisible && cycleTimer === null) {
+                scheduleNextCycle();
+            }
+        });
+
+        scheduleNextCycle();
     }
 
     // 4. Renderizar la Galería Interactiva (Únicamente Fotografías Limpias)
