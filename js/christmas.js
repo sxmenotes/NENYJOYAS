@@ -5,7 +5,7 @@
 //   1. Cambiar CHRISTMAS_SEASON_ACTIVE = false, o bien:
 //   2. En index.html y catalogo.html eliminar los bloques comentados con
 //      [INICIO EDICIÓN NAVIDAD — TEMPORAL] y quitar "theme-christmas" de <body>.
-//   3. Eliminar css/christmas.css y js/christmas.js.
+//   3. Eliminar css/christmas.css, js/christmas.js y assets/videos/xmas-greeting*.*
 // Ningún otro archivo JS o CSS base contiene código navideño.
 // ==========================================================================
 
@@ -80,16 +80,29 @@ const CHRISTMAS_SEASON_ACTIVE = true;
                     Que esta Navidad brille con recuerdos inolvidables junto a quienes más quieres.
                 </p>
 
-                <div class="xmas-popup__photos">
-                    <div class="xmas-popup__photo-item">
-                        <img src="img/joyas/oro-italiano/IMG_3562.webp" alt="Joya en estuche Joyas Neny" loading="eager" decoding="async" />
-                    </div>
-                    <div class="xmas-popup__photo-item xmas-popup__photo-item--center">
-                        <img src="img/joyas/modelo/IMG_1524.webp" alt="Colección exclusiva de joyería" loading="eager" decoding="async" />
-                    </div>
-                    <div class="xmas-popup__photo-item xmas-popup__photo-item--watch">
-                        <img src="img/relojes/CxGaRQTZbrVQMzwEPwMb.png" alt="Reloj oficial Festina" loading="eager" decoding="async" />
-                    </div>
+                <div class="xmas-popup__video-wrap">
+                    <video id="xmasGreetingVideo"
+                           class="xmas-popup__video"
+                           src="assets/videos/xmas-greeting.mp4"
+                           poster="assets/videos/xmas-greeting-poster.webp"
+                           autoplay
+                           muted
+                           loop
+                           playsinline
+                           webkit-playsinline
+                           preload="auto"
+                           aria-label="Video saludo navideño de Joyería y Relojería Neny">
+                    </video>
+                    <button type="button" id="xmasPopupMuteBtn" class="xmas-popup__mute-btn" aria-label="Activar sonido del video">
+                        <svg id="xmasIconMuted" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M23 9l-6 6M17 9l6 6"/>
+                        </svg>
+                        <svg id="xmasIconUnmuted" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <button type="button" id="xmasPopupActionBtn" class="xmas-popup__cta">
@@ -107,18 +120,40 @@ const CHRISTMAS_SEASON_ACTIVE = true;
 
         const closeBtn = document.getElementById('closeXmasPopupBtn');
         const actionBtn = document.getElementById('xmasPopupActionBtn');
+        const videoEl = document.getElementById('xmasGreetingVideo');
+        const muteBtn = document.getElementById('xmasPopupMuteBtn');
+        const iconMuted = document.getElementById('xmasIconMuted');
+        const iconUnmuted = document.getElementById('xmasIconUnmuted');
+
+        if (muteBtn && videoEl) {
+            muteBtn.addEventListener('click', () => {
+                videoEl.muted = !videoEl.muted;
+                if (videoEl.paused) {
+                    videoEl.play().catch(() => {});
+                }
+                if (iconMuted) iconMuted.classList.toggle('hidden', !videoEl.muted);
+                if (iconUnmuted) iconUnmuted.classList.toggle('hidden', videoEl.muted);
+                muteBtn.setAttribute('aria-label', videoEl.muted ? 'Activar sonido del video' : 'Silenciar video');
+            });
+        }
 
         const closePopup = () => {
             if (!popup.classList.contains('is-open')) return;
             popup.classList.remove('is-open');
             popup.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            if (videoEl) {
+                videoEl.pause();
+            }
         };
 
         setTimeout(() => {
             popup.setAttribute('aria-hidden', 'false');
             popup.classList.add('is-open');
             document.body.style.overflow = 'hidden';
+            if (videoEl) {
+                videoEl.play().catch(() => {});
+            }
         }, 260);
 
         if (closeBtn) closeBtn.addEventListener('click', closePopup);

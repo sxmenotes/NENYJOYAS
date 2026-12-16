@@ -446,39 +446,49 @@ body.theme-christmas .whatsapp-clean-btn {
     max-width: 22rem;
 }
 
-.xmas-popup__photos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.65rem;
-    margin: 1rem 0 1.15rem;
-    align-items: center;
-}
-
-.xmas-popup__photo-item {
-    aspect-ratio: 4 / 5;
-    border-radius: 0.95rem;
+.xmas-popup__video-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 268px;
+    aspect-ratio: 720 / 786;
+    margin: 0.95rem auto 1.1rem;
+    border-radius: 1rem;
     overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.42);
-    background: #FDFBF7;
-    box-shadow: 0 8px 18px -6px rgba(22, 44, 109, 0.16);
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    background: #140507;
+    box-shadow: 0 14px 30px -8px rgba(153, 27, 27, 0.28), 0 4px 12px -2px rgba(22, 44, 109, 0.14);
 }
 
-.xmas-popup__photo-item--center {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px -6px rgba(185, 28, 28, 0.22);
-    border-color: rgba(212, 175, 55, 0.7);
-}
-
-.xmas-popup__photo-item img {
+.xmas-popup__video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.xmas-popup__photo-item--watch img {
-    object-fit: contain;
-    padding: 0.45rem;
+.xmas-popup__mute-btn {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.xmas-popup__mute-btn:hover {
+    background: rgba(153, 27, 27, 0.88);
+    transform: scale(1.06);
 }
 
 .xmas-popup__cta {
@@ -547,9 +557,9 @@ body.theme-christmas .whatsapp-clean-btn {
         font-size: 0.76rem;
     }
 
-    .xmas-popup__photos {
-        gap: 0.45rem;
-        margin: 0.8rem 0 0.95rem;
+    .xmas-popup__video-wrap {
+        max-width: 230px;
+        margin: 0.75rem auto 0.95rem;
     }
 
     .xmas-popup__cta {
