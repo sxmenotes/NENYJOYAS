@@ -1,0 +1,589 @@
+/* ==========================================================================
+   JOYAS NENY — EDICIÓN AÑO NUEVO 2027 MODULAR (theme-newyear)
+   ==========================================================================
+   ARCHIVO 100% TEMPORAL, ETIQUETADO Y AISLADO.
+   Para revertir todas las modificaciones de Año Nuevo y volver a la web base:
+   1. En index.html y catalogo.html: eliminar los bloques marcados con
+      [INICIO EDICIÓN AÑO NUEVO 2027 — TEMPORAL] ... [FIN EDICIÓN AÑO NUEVO 2027 — TEMPORAL]
+      y quitar la clase "theme-newyear" de la etiqueta <body>.
+   2. (Opcional) Desactivar rápidamente en js/newyear.js:
+      cambiar NEW_YEAR_SEASON_ACTIVE = false.
+   3. Eliminar los archivos exclusivos de esta edición:
+      - css/newyear.css
+      - js/newyear.js
+      - img/newyear-2027-popup.webp
+   Paleta de gala: Azul Medianoche (#091533), Azul Real (#162C6D) y Oro Champán (#D4AF37 / #F5D77F).
+   ========================================================================== */
+
+body.theme-newyear {
+    --ny-gold: #D4AF37;
+    --ny-gold-deep: #A67C1E;
+    --ny-champagne: #F5D77F;
+    --ny-spark: #FEF3C7;
+    --ny-gold-soft: rgba(212, 175, 55, 0.16);
+    --ny-midnight: #08132E;
+    --ny-royal: #162C6D;
+}
+
+/* 1. Cinta Superior Metálica Oro Champán & Medianoche */
+.ny-top-ribbon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    z-index: 48;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        #08132E 0%,
+        #162C6D 18%,
+        #D4AF37 38%,
+        #FEF3C7 50%,
+        #D4AF37 62%,
+        #162C6D 82%,
+        #08132E 100%
+    );
+    box-shadow: 0 1px 10px rgba(212, 175, 55, 0.42);
+}
+
+/* 2. Destello Estelar Dorado 2027 sobre el Diamante del Logotipo */
+.logo-ny-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    overflow: visible;
+}
+
+.logo-ny-crest {
+    position: absolute;
+    width: 35%;
+    height: auto;
+    left: 51%;
+    top: -15%;
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 2px 5px rgba(212, 175, 55, 0.48));
+    animation: ny-crest-gleam 3.6s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-ny-wrap:hover .logo-ny-crest {
+    transform: translateY(-2px) scale(1.07);
+}
+
+@keyframes ny-crest-gleam {
+    0%, 100% {
+        opacity: 0.92;
+        transform: scale(0.98);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+/* 3. Lienzo de Fuegos Artificiales en el Hero & Burbujas Sutiles */
+#nyHeroFireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 12;
+}
+
+#nyCelebrationCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 35;
+}
+
+/* 4. Pendientes Colgantes de Gala 2027 en los Extremos del Hero */
+.ny-hanging-pendants {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 260px;
+    pointer-events: none;
+    z-index: 15;
+    overflow: hidden;
+}
+
+.ny-pendant-cluster {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.4rem;
+}
+
+.ny-pendant-cluster--left {
+    left: 2.5%;
+}
+
+.ny-pendant-cluster--right {
+    right: 2.5%;
+}
+
+.ny-pendant-item {
+    display: block;
+    transform-origin: top center;
+    animation: ny-pendulum 5.6s ease-in-out infinite;
+    filter: drop-shadow(0 6px 12px rgba(22, 44, 109, 0.16));
+}
+
+.ny-pendant-item--delay-1 {
+    animation-duration: 6.4s;
+    animation-delay: -1.6s;
+}
+
+.ny-pendant-item--delay-2 {
+    animation-duration: 5.0s;
+    animation-delay: -2.8s;
+}
+
+@keyframes ny-pendulum {
+    0%, 100% {
+        transform: rotate(-2.1deg);
+    }
+    50% {
+        transform: rotate(2.1deg);
+    }
+}
+
+@media (max-width: 767px) {
+    .ny-hanging-pendants {
+        height: 155px;
+        top: -18px;
+    }
+
+    .ny-pendant-cluster--left {
+        display: none;
+    }
+
+    .ny-pendant-cluster--right {
+        right: 3%;
+        gap: 0.7rem;
+    }
+
+    .ny-pendant-item--hide-sm {
+        display: none;
+    }
+}
+
+/* 5. Friso de Constelación & Destellos Dorados (#relojeria y <footer>) */
+.ny-starlight-fringe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.ny-starlight-fringe svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ny-star-node {
+    animation: ny-star-twinkle 2.9s ease-in-out infinite;
+}
+
+.ny-star-node--2 {
+    animation-delay: 0.75s;
+}
+
+.ny-star-node--3 {
+    animation-delay: 1.5s;
+}
+
+.ny-star-node--4 {
+    animation-delay: 2.2s;
+}
+
+@keyframes ny-star-twinkle {
+    0%, 100% {
+        opacity: 0.96;
+    }
+    50% {
+        opacity: 0.34;
+    }
+}
+
+/* 6. Filigrana Dorada de Gala en Tarjeta "14 Años de Gratitud" & Píldora Hero */
+.ny-corner-spark {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.9;
+}
+
+.ny-corner-spark--tr {
+    top: 10px;
+    right: 12px;
+}
+
+.ny-corner-spark--bl {
+    bottom: 10px;
+    left: 12px;
+    transform: rotate(180deg);
+}
+
+.ny-inline-toast {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 0.42rem;
+}
+
+/* 7. Divisores Ornamentales "✦ 2027 ✦" entre Secciones */
+.ny-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+    padding: 0.65rem 1rem;
+    pointer-events: none;
+}
+
+.ny-divider__line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+}
+
+.ny-divider__year {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: #A67C1E;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* 8. Acentos Cromáticos de Año Nuevo en Componentes Existentes */
+body.theme-newyear .ny-hero-pill {
+    border-color: rgba(212, 175, 55, 0.58) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(254, 248, 228, 0.96)) !important;
+    box-shadow: 0 4px 18px -4px rgba(212, 175, 55, 0.24), 0 0 0 1px rgba(212, 175, 55, 0.22);
+}
+
+body.theme-newyear header a[href="catalogo.html"].bg-royal-blue {
+    border: 1px solid rgba(245, 215, 127, 0.72);
+    box-shadow: 0 4px 16px -2px rgba(22, 44, 109, 0.28), 0 0 0 1px rgba(212, 175, 55, 0.24);
+}
+
+body.theme-newyear .ny-hero-cta {
+    box-shadow: 0 10px 26px -4px rgba(22, 44, 109, 0.36), 0 0 0 1.5px rgba(212, 175, 55, 0.65);
+}
+
+body.theme-newyear .ny-hero-cta:hover {
+    box-shadow: 0 14px 32px -4px rgba(212, 175, 55, 0.36), 0 0 0 2px rgba(245, 215, 127, 0.95);
+}
+
+body.theme-newyear .ny-gratitud-card {
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 12px 32px -10px rgba(212, 175, 55, 0.2);
+}
+
+body.theme-newyear .jewel-showcase__corner::before,
+body.theme-newyear .jewel-showcase__corner::after {
+    background-color: rgba(245, 215, 127, 0.85);
+}
+
+body.theme-newyear .jewel-showcase__frame {
+    border-color: rgba(212, 175, 55, 0.42);
+}
+
+body.theme-newyear .jewel-showcase__accent-inner {
+    border-color: rgba(212, 175, 55, 0.55);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(22, 44, 109, 0.08));
+    position: relative;
+}
+
+body.theme-newyear .jewel-showcase__accent-inner::after {
+    content: "✦";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: rgba(180, 134, 24, 0.82);
+    transform: rotate(-45deg);
+}
+
+body.theme-newyear .joya-tab-btn.is-active {
+    border-color: var(--ny-gold);
+    box-shadow: 0 8px 20px -4px rgba(22, 44, 109, 0.28), 0 0 0 1px rgba(212, 175, 55, 0.55);
+}
+
+body.theme-newyear .whatsapp-clean-btn {
+    border: 1.5px solid rgba(245, 215, 127, 0.58);
+    box-shadow: 0 8px 24px rgba(18, 140, 126, 0.35), 0 0 16px rgba(212, 175, 55, 0.24);
+}
+
+/* 9. Pop-up de Bienvenida Año Nuevo (#nyGreetingPopup en index.html) */
+.ny-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 112;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(8, 15, 34, 0.62);
+    backdrop-filter: blur(16px) saturate(118%);
+    -webkit-backdrop-filter: blur(16px) saturate(118%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.38s ease;
+}
+
+.ny-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ny-popup__card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: linear-gradient(165deg, #FFFFFF 0%, #FDFBF7 58%, #FAF4E6 100%);
+    border-radius: 1.5rem;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    box-shadow:
+        0 30px 80px -12px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    padding: 1.65rem 1.5rem 1.45rem;
+    text-align: center;
+    transform: scale(0.94) translateY(12px);
+    opacity: 0;
+    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease;
+}
+
+.ny-popup.is-open .ny-popup__card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.ny-popup__ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, #08132E 0%, #162C6D 22%, #D4AF37 50%, #162C6D 78%, #08132E 100%);
+}
+
+.ny-popup__filigree {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 1.1rem;
+    pointer-events: none;
+}
+
+.ny-popup__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(22, 44, 109, 0.14);
+    color: #1E293B;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.ny-popup__close:hover {
+    background: #162C6D;
+    color: #FFFFFF;
+    transform: scale(1.06);
+}
+
+.ny-popup__logo-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.65rem;
+    padding-top: 0.2rem;
+}
+
+.ny-popup__logo {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+.ny-popup__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #162C6D;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 9999px;
+    padding: 0.28rem 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.ny-popup__title {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    line-height: 1.15;
+    font-weight: 600;
+    color: #162C6D;
+    margin: 0 auto 0.45rem;
+    max-width: 22rem;
+}
+
+.ny-popup__subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #475569;
+    margin: 0 auto;
+    max-width: 22rem;
+}
+
+.ny-popup__poster-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 268px;
+    aspect-ratio: 960 / 1050;
+    margin: 0.95rem auto 1.1rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    background: #08132E;
+    box-shadow: 0 14px 30px -8px rgba(22, 44, 109, 0.24), 0 4px 12px -2px rgba(22, 44, 109, 0.12);
+}
+
+.ny-popup__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ny-popup__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.8rem 1.4rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0E1F52 0%, #162C6D 52%, #0A163B 100%);
+    border: 1px solid rgba(212, 175, 55, 0.72);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -6px rgba(22, 44, 109, 0.48);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.ny-popup__cta:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 28px -6px rgba(22, 44, 109, 0.58);
+}
+
+.ny-popup__sublink {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #162C6D;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(22, 44, 109, 0.28);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ny-popup__sublink:hover {
+    color: #A67C1E;
+    border-color: rgba(166, 124, 30, 0.5);
+}
+
+@media (max-width: 480px) {
+    .ny-popup {
+        padding: 0.75rem;
+    }
+
+    .ny-popup__card {
+        padding: 1.25rem 1.05rem 1.15rem;
+        border-radius: 1.25rem;
+    }
+
+    .ny-popup__logo {
+        height: 44px;
+    }
+
+    .ny-popup__title {
+        font-size: 1.32rem;
+    }
+
+    .ny-popup__subtitle {
+        font-size: 0.76rem;
+    }
+
+    .ny-popup__poster-wrap {
+        max-width: 230px;
+        margin: 0.75rem auto 0.95rem;
+    }
+
+    .ny-popup__cta {
+        padding: 0.72rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Reducción de movimiento para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .ny-pendant-item,
+    .ny-star-node,
+    .logo-ny-crest {
+        animation: none !important;
+    }
+
+    #nyCelebrationCanvas,
+    #nyHeroFireworksCanvas {
+        display: none !important;
+    }
+}
